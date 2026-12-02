@@ -77,6 +77,29 @@ That skill covers Traditional Chinese output. For shorter, faster answers in Chi
 npx skills add panda850819/i-have-adhd-zh-tw
 ```
 
+## Repo tour
+
+| Path | What it is |
+| --- | --- |
+| `SKILL.md` | The skill itself. This is the only file you need to install. |
+| `docs/patterns.md` | Six places it pays off, with the opening line for each |
+| `docs/design-notes.md` | What each rule buys and costs, the four slots you can swap |
+| `examples/session-example.md` | A full six-question session |
+| `examples/decision-record-template.md` | The output format, with three rules for filling it in |
+| `evals/cases.jsonl` | Ten test cases, each with expected and forbidden behaviour |
+| `evals/rubric.md` | How to score them |
+| `scripts/check.py` | Validates the frontmatter, the eval file, and empty docs |
+| `CHANGELOG.md` | What changed and when |
+
+## How it grows
+
+coach stays one primitive on purpose. When it needs a new behaviour, the usual move is a new file, not a longer SKILL.md.
+
+- A new way of asking goes into the habit modules table.
+- A new ending goes into `examples/` as a template.
+- A new failure mode goes into `evals/cases.jsonl` first, then into the rules.
+- A whole new workflow becomes a separate skill that calls this one, the way `grill-with-docs` calls `grilling`.
+
 ## Layout
 
 ```
@@ -84,7 +107,10 @@ coach/
 ├── SKILL.md                 # the skill itself
 ├── README.md                # this file
 ├── examples/session-example.md
+├── docs/patterns.md         # six usage patterns
 ├── docs/design-notes.md     # rules, slots, trade-offs
+├── evals/                   # ten cases and a rubric
+├── scripts/check.py         # CI validation
 └── LICENSE                  # MIT
 ```
 
