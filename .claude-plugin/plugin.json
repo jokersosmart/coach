@@ -1,0 +1,22 @@
+{
+  "name": "coach",
+  "version": "0.3.0",
+  "description": "A workflow for turning fuzzy ideas into finished work: interview, brief, plan, execute, retro.",
+  "author": {
+    "name": "Joker",
+    "url": "https://github.com/jokersosmart"
+  },
+  "homepage": "https://github.com/jokersosmart/coach",
+  "repository": "https://github.com/jokersosmart/coach",
+  "license": "MIT",
+  "keywords": ["skills", "interview", "planning", "workflow", "agent-skills"],
+  "skills": [
+    "./skills/coach",
+    "./skills/coach-docs",
+    "./skills/brief",
+    "./skills/plan",
+    "./skills/execute",
+    "./skills/retro",
+    "./skills/ask-coach"
+  ]
+}

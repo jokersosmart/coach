@@ -1,58 +1,57 @@
 # coach
 
-One question at a time, until a fuzzy idea is sharp enough to build.
+Turn a fuzzy idea into finished work in five steps: interview, brief, plan, execute, retro.
 
-An agent skill in English, for Claude Code or any tool that supports Agent Skills. MIT licensed. Fork it, edit it, hand it to someone else.
+Seven agent skills, English, MIT. Built for Claude Code and any tool that supports Agent Skills. Fork it, edit it, hand it to someone else.
+
+## The flow
+
+![The coach workflow](images/workflow.png)
+
+| Step | Skill | What it does | Leaves behind |
+| --- | --- | --- | --- |
+| 1 | `coach` | Interviews you one question at a time until the idea is sharp | A decision record |
+| 1b | `coach-docs` | Same interview, writes the glossary and ADRs as it goes | `CONTEXT.md`, ADRs |
+| 2 | `brief` | Collapses the conversation into one page, no new questions | `briefs/<date>-<slug>.md` |
+| 3 | `plan` | Cuts the brief into ordered tasks with checkable done-when | `tasks/<slug>/` |
+| 4 | `execute` | One task at a time, runs the check, reports pass or fail | Task status |
+| 5 | `retro` | Three questions, one change, one reusable template | `retros/` |
+| any | `ask-coach` | Routes you to the right skill | One command |
 
 ## Install
 
 ```bash
-# Personal, available in every project
-git clone https://github.com/jokersosmart/coach.git ~/.claude/skills/coach
+# As a plugin
+/plugin marketplace add jokersosmart/coach
+/plugin install coach@coach
 
-# Per project, versioned with your code
-git clone https://github.com/jokersosmart/coach.git .claude/skills/coach
-
-# No install: paste the full SKILL.md into the chat
+# Or copy every skill
+git clone https://github.com/jokersosmart/coach.git
+cp -r coach/skills/* ~/.claude/skills/
 ```
 
-Open a new session and type `/coach`, or just say "grill me on this plan".
-
-## Usage
+## Start here
 
 ```text
-/coach I want to build a small tool that collects plugin lists from Instagram, but the scope is still unclear.
+/coach I want to build a small tool that collects plugin lists from Instagram. Grill me first.
 ```
 
-It opens with three lines: confirmed facts, the three open unknowns, and the first question. Then one question at a time, each with a recommended answer. You answer, it follows up, until you confirm shared understanding.
+When the interview closes, continue with:
 
-Say "ask them all at once" to switch to batched rounds.
+```text
+/brief
+/plan
+/execute
+/retro
+```
 
-## What it does
+Not sure which one you need?
 
-- Asks one question at a time and waits.
-- Attaches a recommended answer and one line of reasoning to every question.
-- Looks up facts itself and leaves decisions to you.
-- Refuses to start building before you confirm.
-- Closes with a decision record: settled, rejected, unresolved.
+```text
+/ask-coach I have a pile of notes and no decision yet
+```
 
-## What it does not do
-
-- It does not start coding or writing files mid-interview.
-- It does not ask for anything a file can answer.
-- It does not bounce decisions back as "what do you think".
-
-## Where it fits
-
-| Situation | Example |
-| --- | --- |
-| Product and features | How far should this tool go |
-| Writing | Who is this for, and what is the argument |
-| Learning | Where to start, and how to know it worked |
-| Career and life | Whether to take the job or the client |
-| Process design | Whether a recurring chore is worth automating |
-
-## The six rules
+## The six rules inside coach
 
 1. One question at a time
 2. A recommended answer on every question
@@ -61,63 +60,44 @@ Say "ask them all at once" to switch to batched rounds.
 5. No action before shared understanding
 6. No cap on questions
 
-Where the rules come from, and what each one costs, is in [docs/design-notes.md](docs/design-notes.md).
+Every other skill inherits the spirit: one thing at a time, check before claiming done, leave a file behind.
 
-## Thinking-habit modules
+## Why it is shaped this way
 
-When the interview stalls, it picks one of six modules: right problem, constraints, decision tree plus utility, bias check, testability, audience. The exact wording is in SKILL.md.
-
-## Writing style
-
-This repo follows the answer-first style of [panda850819/i-have-adhd-zh-tw](https://github.com/panda850819/i-have-adhd-zh-tw): answer in the first line, no warm-up sentences, long lists grouped, no repeated summary at the end.
-
-That skill covers Traditional Chinese output. For shorter, faster answers in Chinese, install it alongside coach:
-
-```bash
-npx skills add panda850819/i-have-adhd-zh-tw
-```
+- **Separate entry points from primitives.** `brief`, `plan`, `execute`, and `retro` are things you invoke. `coach` can be reached by the model on its own.
+- **One output per skill.** A decision record, a brief, a task file, a check result, a retro. Five artifacts, each readable on its own.
+- **State lives in files.** Conversations end, files do not.
+- **Done is checkable.** Every task carries a done-when someone else can run.
 
 ## Repo tour
 
 | Path | What it is |
 | --- | --- |
-| `SKILL.md` | The skill itself. This is the only file you need to install. |
-| `docs/patterns.md` | Six places it pays off, with the opening line for each |
-| `docs/design-notes.md` | What each rule buys and costs, the four slots you can swap |
-| `examples/session-example.md` | A full six-question session |
-| `examples/decision-record-template.md` | The output format, with three rules for filling it in |
-| `evals/cases.jsonl` | Ten test cases, each with expected and forbidden behaviour |
-| `evals/rubric.md` | How to score them |
-| `scripts/check.py` | Validates the frontmatter, the eval file, and empty docs |
+| `skills/coach/SKILL.md` | The interview skill, the heart of the flow |
+| `skills/coach-docs/SKILL.md` | Interview plus glossary and ADR writing |
+| `skills/brief/SKILL.md` | Conversation to one page |
+| `skills/plan/SKILL.md` | Brief to ordered tasks |
+| `skills/execute/SKILL.md` | One task, one check, one report |
+| `skills/retro/SKILL.md` | Three questions, one change |
+| `skills/ask-coach/SKILL.md` | Router |
+| `.claude-plugin/` | Plugin and marketplace manifests |
+| `docs/patterns.md` | Six places the flow pays off |
+| `docs/design-notes.md` | What each rule buys and costs |
+| `examples/` | A full session and the decision record template |
+| `evals/` | Ten cases and a rubric for the interview |
+| `scripts/check.py` | Validates every skill, the manifest, and the eval file |
 | `CHANGELOG.md` | What changed and when |
-
-## How it grows
-
-coach stays one primitive on purpose. When it needs a new behaviour, the usual move is a new file, not a longer SKILL.md.
-
-- A new way of asking goes into the habit modules table.
-- A new ending goes into `examples/` as a template.
-- A new failure mode goes into `evals/cases.jsonl` first, then into the rules.
-- A whole new workflow becomes a separate skill that calls this one, the way `grill-with-docs` calls `grilling`.
-
-## Layout
-
-```
-coach/
-├── SKILL.md                 # the skill itself
-├── README.md                # this file
-├── examples/session-example.md
-├── docs/patterns.md         # six usage patterns
-├── docs/design-notes.md     # rules, slots, trade-offs
-├── evals/                   # ten cases and a rubric
-├── scripts/check.py         # CI validation
-└── LICENSE                  # MIT
-```
 
 ## Make it yours
 
-Copy the folder and edit three things: the name, the decision-record path, and the stop-loss thresholds.
+The usual edits: rename the skills, change where artifacts are written, adjust the stop-loss thresholds. Everything lives in plain Markdown, so a text editor is enough.
+
+To add a skill, copy the closest one, change the frontmatter, and add the path to `.claude-plugin/plugin.json`. `python3 scripts/check.py` will tell you if you missed something.
+
+## Writing style
+
+The docs follow the answer-first style of [panda850819/i-have-adhd-zh-tw](https://github.com/panda850819/i-have-adhd-zh-tw): answer in the first line, no warm-up sentences, lists grouped, no repeated summary at the end.
 
 ## License
 
-MIT. Design inspired by Matt Pocock's [grilling](https://github.com/mattpocock/skills); all text rewritten.
+MIT. Design inspired by Matt Pocock's [skills](https://github.com/mattpocock/skills); all text rewritten.

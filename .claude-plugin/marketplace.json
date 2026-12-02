@@ -1,0 +1,14 @@
+{
+  "name": "coach",
+  "owner": {
+    "name": "Joker",
+    "url": "https://github.com/jokersosmart"
+  },
+  "plugins": [
+    {
+      "name": "coach",
+      "source": "./",
+      "description": "Interview, brief, plan, execute, retro."
+    }
+  ]
+}

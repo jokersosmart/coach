@@ -1,0 +1,8 @@
+flowchart LR
+    N["pile of notes"] -.-> C
+    C["coach / coach-docs<br/>interview"] --> BR["brief<br/>one page"] --> P["plan<br/>tasks with done-when"] --> E["execute<br/>one task, check"] --> R["retro<br/>one change"]
+    B2["brief already written"] -.-> P
+    C -.-> D["decisions/"]
+    BR -.-> F["briefs/"]
+    P -.-> T["tasks/"]
+    R -.-> RT["retros/ + templates/"]

@@ -1,22 +1,33 @@
 #!/usr/bin/env python3
-"""Fail the build if the skill or the eval cases are malformed."""
+"""Fail the build if any skill or the eval cases are malformed."""
 import json
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 errors = []
+skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
 
-skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-if not skill.startswith("---"):
-    errors.append("SKILL.md: missing frontmatter")
-else:
-    front = skill.split("---", 2)[1]
+if not skills:
+    errors.append("no skills found under skills/")
+
+for path in skills:
+    rel = path.relative_to(ROOT)
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        errors.append(f"{rel}: missing frontmatter")
+        continue
+    front = text.split("---", 2)[1]
     for key in ("name:", "description:"):
         if key not in front:
-            errors.append(f"SKILL.md: frontmatter missing {key}")
-    if "TODO" in skill:
-        errors.append("SKILL.md: contains TODO placeholder")
+            errors.append(f"{rel}: frontmatter missing {key}")
+    if "TODO" in text:
+        errors.append(f"{rel}: contains TODO placeholder")
+
+manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+for entry in manifest.get("skills", []):
+    if not (ROOT / entry / "SKILL.md").exists():
+        errors.append(f"plugin.json points at missing skill: {entry}")
 
 cases = ROOT / "evals" / "cases.jsonl"
 ids = set()
@@ -44,4 +55,4 @@ for path in ROOT.rglob("*.md"):
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"ok: skill valid, {len(ids)} eval cases")
+print(f"ok: {len(skills)} skills valid, {len(ids)} eval cases")
