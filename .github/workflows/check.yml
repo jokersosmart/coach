@@ -14,3 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Validate skill and evals
         run: python3 scripts/check.py
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests
