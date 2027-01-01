@@ -94,6 +94,19 @@ The usual edits: rename the skills, change where artifacts are written, adjust t
 
 To add a skill, copy the closest one, change the frontmatter, and add the path to `.claude-plugin/plugin.json`. `python3 scripts/check.py` will tell you if you missed something.
 
+
+### Validation
+
+Run `python3 scripts/check.py` and `python3 -m unittest discover -s tests` before publishing.
+The structural gate requires matching skill names and directories, a nonempty description/body,
+an exact local plugin registry, a matching local marketplace entry, and nonempty JSONL eval
+cases with unique string IDs and nonempty string-list expectations/failures.
+Frontmatter supports the repository's flat key/value dialect, quoted strings, and indented
+folded or literal descriptions; it is not a general-purpose YAML validator.
+The check reads files only. Passing it does not establish that an agent performs the behaviours
+in the eval rubric; run those separately in fresh sessions.
+
+
 ## Writing style
 
 The docs follow the answer-first style of [panda850819/i-have-adhd-zh-tw](https://github.com/panda850819/i-have-adhd-zh-tw): answer in the first line, no warm-up sentences, lists grouped, no repeated summary at the end.
